@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd1dc,#fff);margin:0;padding:20px;text-align:center}
+.card{max-width:750px;margin:auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+h1,h2{color:#e75480}
+.q{margin:18px 0}
+input,select,textarea{width:90%;padding:10px;border-radius:8px;border:1px solid #ccc}
+button{padding:12px 22px;border:none;border-radius:10px;cursor:pointer;margin:10px;font-size:16px}
+.yes{background:#28a745;color:#fff}
+.no{background:#dc3545;color:#fff;position:relative}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="survey">
+<h1>❤️ A Little Surprise ❤️</h1>
+<p>Before we get to the important question, please answer this very serious survey 😄</p>
+
+<div class="q"><input placeholder="What's your name?"></div>
+<div class="q">
+<select>
+<option>Sweet 😊</option>
+<option>Amazing ✨</option>
+<option>One of a kind ❤️</option>
+</select>
+</div>
+<div class="q">
+<select>
+<option>Coffee ☕</option>
+<option>Dinner 🍝</option>
+<option>Movie 🎬</option>
+<option>Long Walk 🌅</option>
+</select>
+</div>
+<div class="q"><textarea rows="3" placeholder="What always makes you smile?"></textarea></div>
+
+<button onclick="nextPage()">Continue ❤️</button>
+</div>
+
+<div id="final" class="hidden">
+<h2>❤️ FINAL QUESTION ❤️</h2>
+<h1>Will You Go On A Date With Me?</h1>
+<button class="yes" onclick="yes()">YES ❤️</button>
+<button class="no" id="noBtn">NO 😅</button>
+
+<div id="result" class="hidden">
+<h1>🎉 YAY! 🎉</h1>
+<p>You just made someone very happy today. ❤️</p>
+</div>
+</div>
+</div>
+
+<script>
+function nextPage(){
+ document.getElementById('survey').style.display='none';
+ document.getElementById('final').classList.remove('hidden');
+}
+function yes(){
+ document.getElementById('result').classList.remove('hidden');
+}
+const n=document.getElementById('noBtn');
+n.addEventListener('mouseover',()=>{
+ n.style.transform=`translate(${Math.random()*220-110}px,${Math.random()*120-60}px)`;
+});
+</script>
+</body>
+</html>
